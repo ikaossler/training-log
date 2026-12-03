@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { API_URL } from '../config'
 import type { Item } from '../types'
-import { Link } from 'react-router'
+import ItemCard from '../components/ItemCard'
+import StatusFilter from '../components/StatusFilter'
 
 function HomePage() {
   const [items, setItems] = useState<Item[]>([])
@@ -40,20 +41,11 @@ function HomePage() {
     <>
       {isLoading && <p>Loading items...</p>}
       {error && <p>{error}</p>}
-
-      <div>
-        <button onClick={() => setStatus('')}>All</button>
-        <button onClick={() => setStatus('Want to try')}>Want to try</button>
-        <button onClick={() => setStatus('Active')}>Active</button>
-        <button onClick={() => setStatus('Paused')}>Paused</button>
-        <button onClick={() => setStatus('Quit')}>Quit</button>
-      </div>
+      <StatusFilter status={status} onChange={setStatus} />
 
       <ul>
-        {items.map((item) => (
-          <li key={item.id}>
-            <Link to={`/items/${item.id}`}>{item.title}</Link>
-          </li>
+               {items.map((item) => (
+          <ItemCard key={item.id} item={item} />
         ))}
       </ul>
     </>
