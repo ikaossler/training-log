@@ -7,38 +7,72 @@ function ItemPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [item, setItem] = useState<Item | null>(null)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    async function fetchItem() {
-      const response = await fetch(`${API_URL}/items/${id}`)
-      const data = await response.json()
-      setItem(data)
+ async function fetchItem() {
+  try {
+    const response = await fetch(`${API_URL}/items/${id}`)
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message)
     }
+
+    setItem(data)
+  } catch (error) {
+    setError(error instanceof Error ? error.message : 'Something went wrong')
+  }
+}
 
     fetchItem()
   }, [id])
 
-  const handleDelete = async () => {
-    const response = await fetch(`${API_URL}/items/${id}`, {
-      method: 'DELETE',
-    })
+    const handleDelete = async () => {
+    setError('')
+    try {
+      const response = await fetch(`${API_URL}/items/${id}`, {
+        method: 'DELETE',
+      })
 
-    if (response.ok) {
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.message)
+      }
+
       navigate('/')
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Could not delete')
     }
   }
 
   const handleEdit = async (changes: Partial<Item>) => {
-    const response = await fetch(`${API_URL}/items/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(changes),
-    })
-    const data = await response.json()
+    setError('')
+    try {
+      const response = await fetch(`${API_URL}/items/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(changes),
+      })
+      const data = await response.json()
 
-    if (response.ok) {
+      if (!response.ok) {
+        throw new Error(data.message)
+      }
+
       setItem(data)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Could not save')
     }
+  }
+
+   if (error && !item) {
+    return (
+      <>
+        <p>{error}</p>
+        <Link to="/">← Back</Link>
+      </>
+    )
   }
 
   if (!item) {
@@ -47,6 +81,7 @@ function ItemPage() {
 
   return (
     <article>
+      {error && <p>{error}</p>}
       <h2>{item.title}</h2>
       {item.imageUrl && <img src={item.imageUrl} alt={item.title} />}
       <p>{item.subtitle}</p>
