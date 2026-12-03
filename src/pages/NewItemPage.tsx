@@ -11,6 +11,7 @@ function NewItemPage() {
   const [notes, setNotes] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
+  const [imageUrl, setImageUrl] = useState('')
 
   const navigate = useNavigate()
 
@@ -23,7 +24,7 @@ function NewItemPage() {
       const response = await fetch(`${API_URL}/items`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, subtitle, category, status, rating, notes }),
+        body: JSON.stringify({ title, subtitle, category, status, rating, notes, imageUrl }),
       })
       const data = await response.json()
 
@@ -77,12 +78,16 @@ function NewItemPage() {
 
       <label>
         Rating
-        <input type="number" value={rating} onChange={(event) => setRating(Number(event.target.value))} />
+        <input type="number" min="1" max="5" value={rating} onChange={(event) => setRating(Number(event.target.value))} />
       </label>
 
       <label>
         Notes
         <input value={notes} onChange={(event) => setNotes(event.target.value)} />
+      </label>
+      <label>
+        Image URL (optional)
+       <input value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} />
       </label>
 
       <button type="submit">Add</button>

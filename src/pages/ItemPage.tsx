@@ -48,6 +48,7 @@ function ItemPage() {
   return (
     <article>
       <h2>{item.title}</h2>
+      {item.imageUrl && <img src={item.imageUrl} alt={item.title} />}
       <p>{item.subtitle}</p>
       <p>Category: {item.category}</p>
       <p>Status: {item.status}</p>
