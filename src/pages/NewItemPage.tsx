@@ -16,7 +16,15 @@ function NewItemPage() {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
-    const created = await createItem({ title, subtitle, category, status, rating, notes, imageUrl })
+    const created = await createItem({
+      title,
+      subtitle,
+      category,
+      status,
+      rating: status === 'Want to try' ? null : rating,
+      notes,
+      imageUrl,
+    })
     if (created) {
       navigate(`/items/${created.id}`)
     }
@@ -67,10 +75,12 @@ function NewItemPage() {
         </select>
       </label>
 
-      <label>
-        How much do you like it? (1–5)
-        <input type="number" min="1" max="5" value={rating} onChange={(event) => setRating(Number(event.target.value))} />
-      </label>
+      {status !== 'Want to try' && (
+        <label>
+          How much do you like it? (1–5)
+          <input type="number" min="1" max="5" value={rating} onChange={(event) => setRating(Number(event.target.value))} />
+        </label>
+      )}
 
       <label>
         Notes

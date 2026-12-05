@@ -4,7 +4,7 @@ export type Item = {
     subtitle: string
     category: string
     status: string
-    rating: number
+    rating: number | null
     imageUrl: string
     notes: string
     tags: string[]
