@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useLocalStorage } from '../hooks/useLocalStorage'
 import { useItems } from '../hooks/useItems'
 import ItemCard from '../components/ItemCard'
 import StatusFilter from '../components/StatusFilter'
 
 function HomePage() {
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useLocalStorage('status-filter', '')
   const { items, isLoading, error } = useItems(status)
 
   return (
