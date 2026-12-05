@@ -1,32 +1,12 @@
 import { useParams, Link, useNavigate } from 'react-router'
-import { useState, useEffect } from 'react'
+import { useItem } from '../hooks/useItem'
 import { API_URL } from '../config'
 import type { Item } from '../types'
 
 function ItemPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const [item, setItem] = useState<Item | null>(null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
- async function fetchItem() {
-  try {
-    const response = await fetch(`${API_URL}/items/${id}`)
-    const data = await response.json()
-
-    if (!response.ok) {
-      throw new Error(data.message)
-    }
-
-    setItem(data)
-  } catch (error) {
-    setError(error instanceof Error ? error.message : 'Something went wrong')
-  }
-}
-
-    fetchItem()
-  }, [id])
+  const { item, setItem, error, setError } = useItem(id)
 
     const handleDelete = async () => {
     setError('')
