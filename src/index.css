@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap");
 
 /* ---------- Colours ---------- */
 :root {
@@ -31,7 +31,7 @@ body {
 
 h1,
 h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   letter-spacing: -0.03em;
 }
 
@@ -43,7 +43,10 @@ a {
 button {
   font: inherit;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, transform 0.1s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.1s;
 }
 
 button:active {
@@ -62,7 +65,7 @@ button:active {
 }
 
 .brand {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 17px;
   font-weight: 700;
   text-decoration: none;
@@ -124,7 +127,7 @@ main {
 }
 
 .stat-number {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   font-weight: 700;
   line-height: 1.2;
@@ -234,7 +237,7 @@ main {
 }
 
 .item-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 20px;
   font-weight: 700;
 }
@@ -410,7 +413,7 @@ main {
 }
 
 .rating-picker button::before {
-  content: '';
+  content: "";
   width: 100%;
   height: 10px;
   border-radius: 4px;
@@ -484,7 +487,7 @@ select:focus {
   outline-offset: 1px;
 }
 
-form button[type='submit'] {
+form button[type="submit"] {
   align-self: flex-start;
   padding: 12px 24px;
   border: none;
@@ -505,11 +508,11 @@ form button[type='submit'] {
 
 /* ---------- Phone ---------- */
 @media (max-width: 560px) {
- .hero {
-  margin: 0 0 6px;
-  font-size: 38px;
-  line-height: 1.1;
-}
+  .hero {
+    margin: 0 0 6px;
+    font-size: 38px;
+    line-height: 1.1;
+  }
 
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
