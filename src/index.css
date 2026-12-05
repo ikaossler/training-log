@@ -395,20 +395,39 @@ main {
 }
 
 .rating-picker {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 6px;
 }
 
 .rating-picker button {
-  height: 44px;
+  width: 44px;
+  height: 32px;
+  padding: 0;
   border: none;
-  border-radius: 12px;
-  background: #3f3f46;
+  background: none;
+  display: flex;
+  align-items: center;
 }
 
-.rating-picker button.filled {
+.rating-picker button::before {
+  content: '';
+  width: 100%;
+  height: 10px;
+  border-radius: 4px;
+  background: #3f3f46;
+  transition: background 0.15s;
+}
+
+.rating-picker button.filled::before {
   background: var(--lime);
+}
+
+.rating-picker button:hover::before {
+  background: #71717a;
+}
+
+.rating-picker button.filled:hover::before {
+  background: #e6ff8a;
 }
 
 .notes {
@@ -488,7 +507,7 @@ form button[type='submit'] {
 @media (max-width: 560px) {
  .hero {
   margin: 0 0 6px;
-  font-size: 34px;
+  font-size: 38px;
   line-height: 1.1;
 }
 
@@ -499,4 +518,11 @@ form button[type='submit'] {
   .segmented {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.item-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
 }

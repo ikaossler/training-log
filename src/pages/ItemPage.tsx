@@ -2,6 +2,9 @@ import { useParams, Link, useNavigate } from 'react-router'
 import type { Item } from '../types'
 import { useItem } from '../hooks/useItem'
 import { useSaveItem } from '../hooks/useSaveItem'
+import CategoryIcon from '../components/CategoryIcon'
+
+const STATUSES = ['Want to try', 'Active', 'Paused', 'Quit']
 
 function ItemPage() {
   const { id } = useParams()
@@ -26,45 +29,97 @@ function ItemPage() {
   if (loadError && !item) {
     return (
       <>
-        <p>{loadError}</p>
-        <Link to="/">← Back</Link>
+        <Link to="/" className="back-link">← All training</Link>
+        <p className="error">{loadError}</p>
       </>
     )
   }
 
   if (!item) {
-    return <p>Loading...</p>
+    return <p className="message">Loading...</p>
   }
 
+  const statusClass = item.status.toLowerCase().split(' ').join('-')
+  const rating = item.rating ?? 0
+
   return (
-    <article>
-      {saveError && <p>{saveError}</p>}
-      <h2>{item.title}</h2>
-      {item.imageUrl && <img src={item.imageUrl} alt={item.title} />}
-      <p>Where: {item.subtitle}</p>
-      <p>Type: {item.category}</p>
-      <p>Status: {item.status}</p>
-      <p>Rating: {item.rating ?? 'Not rated yet'}</p>
-      <p>{item.notes}</p>
-      <Link to="/">← Back</Link>
+    <>
+      <Link to="/" className="back-link">← All training</Link>
 
-      <button onClick={() => handleEdit({ status: 'Active' })}>Active</button>
-      <button onClick={() => handleEdit({ status: 'Paused' })}>Paused</button>
-      <button onClick={() => handleEdit({ status: 'Quit' })}>Quit</button>
-      <button onClick={() => handleEdit({ status: 'Want to try' })}>Want to try</button>
+      <article className="item-page">
+        {item.imageUrl && <img className="item-image" src={item.imageUrl} alt={item.title} />}
 
-           {item.status !== 'Want to try' && (
-        <>
-          <button onClick={() => handleEdit({ rating: 1 })}>1</button>
-          <button onClick={() => handleEdit({ rating: 2 })}>2</button>
-          <button onClick={() => handleEdit({ rating: 3 })}>3</button>
-          <button onClick={() => handleEdit({ rating: 4 })}>4</button>
-          <button onClick={() => handleEdit({ rating: 5 })}>5</button>
-        </>
-      )}
+        <div className={`item-top is-${statusClass}`}>
+          <div>
+            <span className={`badge status-${statusClass}`}>{item.status}</span>
+            <h2>{item.title}</h2>
+          </div>
+          <div className="item-icon">
+            <CategoryIcon category={item.category} size={36} />
+          </div>
+        </div>
 
-      <button onClick={handleDelete}>Delete</button>
-    </article>
+        <div className="item-body">
+          {saveError && <p className="error">{saveError}</p>}
+
+          <div className="info-grid">
+            <div className="info-box">
+              <span>Where</span>
+              <span>{item.subtitle || '–'}</span>
+            </div>
+            <div className="info-box">
+              <span>Type</span>
+              <span>{item.category || '–'}</span>
+            </div>
+          </div>
+
+          <div className="section">
+            <span className="section-label">Status</span>
+            <div className="segmented">
+              {STATUSES.map((status) => (
+                <button
+                  key={status}
+                  className={item.status === status ? 'selected' : ''}
+                  onClick={() => handleEdit({ status })}
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {item.status !== 'Want to try' && (
+            <div className="section">
+              <span className="section-label">How much do you like it?</span>
+              <div className="rating-picker">
+                {[1, 2, 3, 4, 5].map((step) => (
+                  <button
+                    key={step}
+                    aria-label={`Rate ${step}`}
+                    className={step <= rating ? 'filled' : ''}
+                    onClick={() => handleEdit({ rating: step })}
+                  ></button>
+                ))}
+              </div>
+              <span className="section-label">
+                {item.rating ? `${item.rating} of 5. Tap a bar to change.` : 'Not rated yet. Tap a bar to rate.'}
+              </span>
+            </div>
+          )}
+
+          {item.notes && (
+            <div className="section">
+              <span className="section-label">Notes</span>
+              <p className="notes">{item.notes}</p>
+            </div>
+          )}
+
+          <div className="danger-zone">
+            <button className="danger-button" onClick={handleDelete}>Delete training</button>
+          </div>
+        </div>
+      </article>
+    </>
   )
 }
 
