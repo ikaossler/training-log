@@ -11,9 +11,12 @@ function HomePage() {
 
   return (
     <>
-            <h1 className="hero">What’s next<br />for your body?</h1>
+      <h1 className="hero">What’s next<br />for your body?</h1>
       <p className="intro">
         Keep track of the training you want to try, do now, or have left behind.
+      </p>
+      <p className="demo-note">
+        This is a shared demo, so feel free to try things out. Everyone sees the same list.
       </p>
 
       <StatusStats items={allItems} />
