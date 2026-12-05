@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { API_URL } from '../config'
 import { useNavigate } from 'react-router'
+import { useSaveItem } from '../hooks/useSaveItem'
 
 function NewItemPage() {
   const [title, setTitle] = useState('')
@@ -9,34 +9,16 @@ function NewItemPage() {
   const [status, setStatus] = useState('')
   const [rating, setRating] = useState(1)
   const [notes, setNotes] = useState('')
-  const [isSaving, setIsSaving] = useState(false)
-  const [error, setError] = useState('')
   const [imageUrl, setImageUrl] = useState('')
 
   const navigate = useNavigate()
+  const { createItem, isSaving, error } = useSaveItem()
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
-    setIsSaving(true)
-    setError('')
-
-    try {
-      const response = await fetch(`${API_URL}/items`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, subtitle, category, status, rating, notes, imageUrl }),
-      })
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message)
-      }
-
-      navigate(`/items/${data.id}`)
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'Something went wrong')
-    } finally {
-      setIsSaving(false)
+    const created = await createItem({ title, subtitle, category, status, rating, notes, imageUrl })
+    if (created) {
+      navigate(`/items/${created.id}`)
     }
   }
 
@@ -46,19 +28,28 @@ function NewItemPage() {
       {error && <p>{error}</p>}
 
       <label>
-        Title
+        Training
         <input value={title} onChange={(event) => setTitle(event.target.value)} />
       </label>
 
       <label>
-        Subtitle
-        <input value={subtitle} onChange={(event) => setSubtitle(event.target.value)} />
+        Where
+        <select value={subtitle} onChange={(event) => setSubtitle(event.target.value)}>
+          <option value="">Choose where</option>
+          <option value="At home">At home</option>
+          <option value="Gym">Gym</option>
+          <option value="Outdoors">Outdoors</option>
+          <option value="Class / Studio">Class / Studio</option>
+          <option value="Pool">Pool</option>
+          <option value="Online">Online</option>
+          <option value="Other">Other</option>
+        </select>
       </label>
 
       <label>
-        Category
+        Type
         <select value={category} onChange={(event) => setCategory(event.target.value)}>
-          <option value="">Choose a category</option>
+          <option value="">Choose a type</option>
           <option value="Strength">Strength</option>
           <option value="Cardio">Cardio</option>
           <option value="Flexibility">Flexibility</option>
@@ -77,7 +68,7 @@ function NewItemPage() {
       </label>
 
       <label>
-        Rating
+        How much do you like it? (1–5)
         <input type="number" min="1" max="5" value={rating} onChange={(event) => setRating(Number(event.target.value))} />
       </label>
 
@@ -85,9 +76,10 @@ function NewItemPage() {
         Notes
         <input value={notes} onChange={(event) => setNotes(event.target.value)} />
       </label>
+
       <label>
         Image URL (optional)
-       <input value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} />
+        <input value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} />
       </label>
 
       <button type="submit">Add</button>
