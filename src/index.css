@@ -526,3 +526,12 @@ form button[type='submit'] {
   height: 220px;
   object-fit: cover;
 }
+
+.demo-note {
+  margin: -8px 0 24px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
