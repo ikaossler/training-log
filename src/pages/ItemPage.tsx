@@ -1,55 +1,32 @@
 import { useParams, Link, useNavigate } from 'react-router'
-import { useItem } from '../hooks/useItem'
-import { API_URL } from '../config'
 import type { Item } from '../types'
+import { useItem } from '../hooks/useItem'
+import { useSaveItem } from '../hooks/useSaveItem'
 
 function ItemPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { item, setItem, error, setError } = useItem(id)
+  const { item, setItem, error: loadError } = useItem(id)
+  const { updateItem, deleteItem, error: saveError } = useSaveItem()
 
-    const handleDelete = async () => {
-    setError('')
-    try {
-      const response = await fetch(`${API_URL}/items/${id}`, {
-        method: 'DELETE',
-      })
-
-      if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.message)
-      }
-
+  const handleDelete = async () => {
+    const deleted = await deleteItem(id)
+    if (deleted) {
       navigate('/')
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'Could not delete')
     }
   }
 
   const handleEdit = async (changes: Partial<Item>) => {
-    setError('')
-    try {
-      const response = await fetch(`${API_URL}/items/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(changes),
-      })
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message)
-      }
-
-      setItem(data)
-    } catch (error) {
-      setError(error instanceof Error ? error.message : 'Could not save')
+    const updated = await updateItem(id, changes)
+    if (updated) {
+      setItem(updated)
     }
   }
 
-   if (error && !item) {
+  if (loadError && !item) {
     return (
       <>
-        <p>{error}</p>
+        <p>{loadError}</p>
         <Link to="/">← Back</Link>
       </>
     )
@@ -61,7 +38,7 @@ function ItemPage() {
 
   return (
     <article>
-      {error && <p>{error}</p>}
+      {saveError && <p>{saveError}</p>}
       <h2>{item.title}</h2>
       {item.imageUrl && <img src={item.imageUrl} alt={item.title} />}
       <p>{item.subtitle}</p>
